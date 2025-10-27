@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHỤ KIỆN CÁC LOẠI</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/fontawesome.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+    
+
+    <style>
+        #searchByName
+        {
+            border-radius: 2px;
+            border: none;
+            border-bottom: solid 1px rgb(218, 195, 195);
+            outline: none;
+            width: 200px;
+            background-color: #171615;
+            color: white;
+            
+        }
+
+        #searchByName:focus
+        {
+            border-bottom: solid 1px rgb(48, 132, 66);
+        }
+
+        #nav1
+        {
+            background-color: #171615;
+            height: 60px;
+            padding: 0px;
+        }
+
+        .menu {
+        font-family: 'Titillium Web';
+        text-transform: uppercase;
+        text-align: center;
+        font-weight: 600;
+        }
+
+        .menu * {
+        box-sizing: border-box;
+        transition: all .35s ease;
+        }
+
+        .menu li {
+        display: inline-block;
+        list-style: outside none none;
+        margin: .2em 1em;
+        padding: 0;
+        }
+
+        .menu a {
+        padding: .4em .4em;
+        color: white;
+        position: relative;
+        text-decoration: none;
+        font-size: 16px;
+        }
+
+        .menu a::before,
+        .menu a::after {
+        content: '';
+        height: 24px;
+        width: 24px;
+        position: absolute;
+        transition: all .35s ease;
+        opacity: 0;
+        }
+
+        .menu a::before {
+        content: '';
+        right: 0;
+        top: 0;
+        border-top: 3px solid #3E8914;
+        border-right: 3px solid #2E640F;
+        transform: translate(-100%, 50%);
+        }
+
+        .menu a:after {
+        content: '';
+        left: 0;
+        bottom: 0;
+        border-bottom: 3px solid #2E640F;
+        border-left: 3px solid #3E8914;
+        transform: translate(100%, -50%)
+        }
+
+        .menu a:hover:before,
+        .menu a:hover:after{
+        transform: translate(0,0);
+        opacity: 1;
+        }
+
+        .menu a:hover {
+        color: #3DA35D;
+        }
+
+        .naungay>a:hover
+        {
+            color: #209e48;
+            background-color: white;
+            border: dashed 1px rgb(134, 194, 143);
+            width: 120px;
+            transition: 1s;
+        }
+
+
+        #menu li {
+            
+            display: inline-block;
+            position: relative;
+        }
+
+        #menu ul li a {
+            
+            text-decoration: none;
+            display: block; 
+        }
+
+        .sub-menu {
+            display: none;
+            position: absolute;
+        }
+        #menu li:hover .sub-menu{
+            display: block;
+        }
+
+        #myMenu
+        {
+            margin-top: 14px;
+            padding: 0px;
+            list-style-type: none;
+            background-color: #171615d9;
+            padding-left: 4px;
+            border-radius: 0px 0px 10px 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            box-shadow: -4px 4px 6px rgb(51, 50, 50);
+            text-align: left;
+            display: none;
+            width: 250px;
+            max-height: 600px;
+            /*Đặtkíchthướctốiđachodanhsách*/overflow-y: auto;
+            /* Cho phép cuộn dọc khi danh sách vượt quá kích thước tối đa */
+        }
+
+        #myMenu>li
+        {
+            width: 100%;
+            margin: 0px;
+        }
+
+        #myMenu li a {
+            padding: 8px;
+            text-decoration: none;
+            color: rgb(48, 132, 66);
+            
+            
+            font-size: 20px;
+            display: block !important;
+        }
+
+        #myMenu li a:hover {
+            background-color: rgb(48, 132, 66);
+            color: white;
+            text-shadow: 2px 2px 2px rgb(223, 208, 208);
+            font-weight: bold;
+            transition: background-color 2s ease, color 0.8s ease;
+            /*Hiệuứnghover*/
+        }
+
+        #myMenu::-webkit-scrollbar {
+            width: 2px; /* Độ rộng của thanh cuộn */
+            height: 2px;
+        }
+
+        #myMenu::-webkit-scrollbar-thumb {
+            background-color: rgb(225, 166, 166); /* Màu của nút cuộn */
+            border-radius: 4px; /* Bo tròn nút cuộn */
+        }
+
+        #myMenu::-webkit-scrollbar-track {
+            background-color: #171615; /* Màu nền của thanh cuộn */
+        }
+
+        footer
+        {
+            background-color:#171615;
+            width: 100%;
+            height: auto;
+            padding: 30px;
+        }
+
+        .danhmuc:hover
+        {
+            color: rgb(48, 132, 66);
+            background-color: rgb(221, 216, 226);
+            border-radius: 8px;
+            transition: 1s;
+            -webkit-transition: 1s;
+            -moz-transition: 1s;
+            -ms-transition: 1s;
+            -o-transition: 1s;
+        }
+
+        .text
+        {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-line-clamp: 1;
+        }
+
+
+    </style>
+</head>
+
+<body style="background-color: #f3f4f6">
+    <nav id="nav1" class="fixed-top pt-2">
+        <div class="container-fluid" >
+            <div class="row">
+                    <ul class="nav justify-content-center menu w-100">
+                        <li class="nav-item"><a class="nav-link" href="/trangchu" style="background-color: #303030; border-radius: 10px 0px 10px 0px">TRANG CHỦ</a></li>
+                        <li class="nav-item m-0">
+                            <div class="" id="menu">
+                                <ul>
+                                    <li><a class="nav-link" href="/danhmuc/1">DANH MỤC</a>
+                                        <ul class="sub-menu ms-0" style="width: 180px; padding: 0px; text-align: left; background-color: #171615; border-radius: 0px 0px 10px 10px; box-shadow: -6px 6px 4px rgb(75, 70, 70)">
+                                            <li><a href="/danhmuc/1">Laptop</a></li>
+                                            <li><a href="/danhmuc/2">PC ĐỒNG BỘ & PC GAMING</a></li>
+                                            <li><a href="/danhmuc/3">TB NGHE NHÌN & GIẢI TRÍ</a></li>
+                                            <li><a href="/danhmuc/4">LINH KIỆN MÁY TÍNH</a></li>
+                                            <li><a href="/danhmuc/5">THIẾT BỊ LƯU TRỮ</a></li>
+                                            <li><a href="/danhmuc/6">THIẾT BỊ MẠNG</a></li>
+                                            <li><a href="/danhmuc/7">CAMERA QUAN SÁT</a></li>
+                                            <li><a href="/danhmuc/8">PHỤ KIỆN CÁC LOẠI</a></li>
+                                            <li><a href="/danhmuc/9">THIẾT BỊ VĂN PHÒNG</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../HTML/log.html"></a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mienphivanchuyen">MIỄN PHÍ VẬN CHUYỂN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/baohanhtannoi">BẢO HÀNH TẬN NƠI</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/lienhe">LIÊN HỆ</a></li>
+                        <li class="nav-item mt-2" style="display: inline-block">
+                            <!-- Ô tìm kiếm -->
+                            <div class="mb-3 group">
+                                <div class="row">
+                                    <div class="col-1 mt-2">
+                                        <i class="fa-brands fa-searchengin fa-bounce fa-xl" style="color: #63E6BE;"></i>
+                                    </div>
+                                    <div class="col">
+                                        <input type="text" id="searchByName" placeholder="Tìm kiếm sản phẩm theo tên">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="" onclick="hienthigiohang(event)"><i class="fa-solid fa-cart-shopping fa-beat-fade fa-xl" style="color: #63E6BE;"></i></a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+    
+    
+
+    <div class="container-fluid p-0 mt-lg-4">
+        <nav class="mt-5" id="nav2">
+            <div class="container-fluid" style="box-shadow: -8px -14px 6px rgb(94, 90, 90); padding: 0px">
+                <div class="row">
+                    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                        </div>
+                        <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <a><img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/b1/7a/b17a9b622e33999a952b7eef0ec6a150.png" class="d-block w-100 p-0" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/desk_header_ffb08d5a24.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_b7e9d6a5b4.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/1440x242_d7f28dc4f2.jpg" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/1440x242_354d6a14aa.jpg" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_fa2aec504a.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_73d9aab89a.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_5845698af8.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_147f411ad3.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        <div class="carousel-item">
+                            <a><img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:quality(100)/H1_1440x242_fc902f2bd7.png" class="d-block w-100" style="height: 400px" alt="..."></a>
+                        </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <div class="container-sm mt-5" style="font-family: Arial, Helvetica, sans-serif">
+        <div class="row">
+            <div class="col-lg">
+                <section>
+                    <div class="row mb-3"><h2 style="background-color: #171615; color: white; width: 100%; border-radius: 10px 0px 10px 0px; font-family: 'Courier New', Courier, monospace; font-weight: bold">Danh mục PHỤ KIỆN CÁC LOẠI</h2></div>
+                    <div id="noidung" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+                        
+                        
+                    </div>
+                </section>
+            </div>
+
+
+            
+        </div>
+    </div>
+
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="row text-white">
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.facebook.com/login/"><i class="fa-brands fa-facebook-f"></i> <span class="">FACEBOOK</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://twitter.com/login"><i class="fa-brands fa-x-twitter"></i> &nbsp; <span>TWITTER</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://accounts.google.com/login"><i class="fa-brands fa-google-plus-g"></i> <span>GOOGLE&nbsp;+</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.instagram.com/accounts/login/"><i class="fa-brands fa-instagram"></i> <span>INSTAGRAM</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.pinterest.com/login/"><i class="fa-brands fa-pinterest"></i> <span>PINTEREST</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.tumblr.com/login"><i class="fa-brands fa-tumblr"></i> &nbsp;&nbsp; <span>TUMBLR</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.youtube.com/"><i class="fa-brands fa-youtube"></i> <span>YOU&nbsp;TUBE</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="mailto:sangc0020@gmail.com"><i class="fa-solid fa-envelope"></i> <span>EMAIL</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://accounts.snapchat.com/accounts/login"><i class="fa-brands fa-snapchat"></i> <span>SNAPCHAT</span></a></div>
+                <hr style="color: rgb(226, 215, 215);  margin-top: 30px">
+            </div>
+            <div class="row mt-3" >
+                <div class="col-3"></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/Trang_Chu.html">Home</a></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/log.html">About me</a></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/contact.html">Contact</a></div>
+                <div class="col-3"></div>
+                <p style="font-size: 12px; margin-top: 30px; font-family: cursive; color: rgb(188, 181, 181)">@2024 – OS KITCHEN. All Right Reserved. Designed and Developed by Đỗ Kiều Oanh & Cao Hoài Sang.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        let sanphams = []; // Biến lưu trữ danh sách người dùng
+        let sanphamloc= [];
+        let loadedData = false;
+
+        // Lấy dữ liệu người dùng từ API
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/sanphams');
+                if (!response.ok) {
+                    throw new Error("Lỗi HTTP!");
+                }
+                const data = await response.json();
+                sanphams = data; // Gán dữ liệu trả về cho biến users
+                console.log(sanphams); // Thêm dòng này để kiểm tra dữ liệu đã được lấy đúng chưa
+                return data;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+
+        // Khởi tạo bảng với dữ liệu
+        async function initTable() {
+            $("#noidung").empty();
+
+            // Lấy dữ liệu nếu chưa được tải
+            if (!loadedData) {
+                const data = await fetchData();
+                if (data.length > 0) {
+                    loadedData = true;
+                }
+            }
+
+            // Thêm dữ liệu vào bảng
+            sanphamloc= sanphams.filter(sanpham => sanpham.danhMuc.id=== 8)
+            sanphamloc.forEach(sanpham => {
+                if(sanpham.cpu=== null)
+                {
+                    sanpham.cpu= "&nbsp;";
+                }
+                if(sanpham.ram=== null)
+                {
+                    sanpham.ram= "&nbsp;";
+                }
+                let newTr = `
+                    <div class="col">
+                            <div class="card border-0">
+                                <div class="hover13 column p-0">
+                                    <div class= "p-0">
+                                        <figure><img src="/images/${sanpham.id}.png" class="card-img-top w-100" style="height: 300px"  alt="..."></figure>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title text-center text">${sanpham.tenSanPham}</h6>
+                                    <h6 class="card-title text-center text">${sanpham.cpu}</h6>
+                                    <h6 class="card-title text-center text">${sanpham.ram}</h6>
+                                    <center><hr class="justify-content-center" style="width: 80px"></center>
+                                    <p class="card-text text-center fs-4">${sanpham.donGia}&nbsp;<i class="fa-solid fa-dong-sign"></i></p>
+                                    <button class="btn btn-outline-primary" type="button" onclick="themvaogiohang(this)"><i class="fa-solid fa-cart-plus fa-bounce fa-xl" style="color: #74C0FC;"></i>&nbsp;Thêm vào giỏ hàng</button>
+                                </div>
+                            </div>
+                        </div>
+                `;
+                $("#noidung").append(newTr);
+            });
+        }
+        initTable();
+
+        // Event khi nhấn phím vào ô tìm kiếm
+        $(document).on('keyup', '#searchByName', async function(event) {
+            event.preventDefault();
+            var searchQuery = $('#searchByName').val().toLowerCase(); // Lấy giá trị từ ô tìm kiếm và chuyển về chữ thường
+            console.log(searchQuery); // Xem giá trị tìm kiếm
+
+            if (searchQuery !== '') {
+                // Gọi API tìm kiếm theo tên sản phẩm
+                const response = await fetch(`/api/sanphams/search?tenSanPham=${searchQuery}`);
+                const sanPhams = await response.json();
+                
+                // Cập nhật danh sách sản phẩm
+                sanphams = sanPhams;
+                
+                // Hiển thị bảng sản phẩm
+                initTable();
+            } else {
+                // Nếu không có từ khóa tìm kiếm, reset lại danh sách sản phẩm và hiển thị lại bảng đầy đủ
+                const data = await fetchData();
+                sanphams = data;
+                initTable();
+            }
+        });
+        
+    </script>
+</body>
+
+</html>

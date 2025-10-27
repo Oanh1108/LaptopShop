@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+    <style>
+        #sidebar {
+            position: fixed;  /* Đặt sidebar cố định bên trái */
+            top: 0;
+            left: 0;
+            width: 250px;  /* Điều chỉnh chiều rộng */
+            height: 100%;  /* Full chiều cao màn hình */
+            background-color: #2a2e33;  /* Màu nền */
+            color: white;  /* Màu chữ */
+            padding-top: 20px;  /* Khoảng cách từ trên xuống */
+        }
+
+        .side-bar {
+            list-style-type: none;
+            margin-top: 20px;
+            margin-left: 15px;
+            padding: 1px;
+        }
+
+        .side-bar a {
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .side-bar a:hover {
+            background-color: #575757;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/admin/xinChao}">Laptop Shop - Trang Quản Trị</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/profile}">
+                            <span class="fa fa-user"></span> Xin chào: <span sec:authentication="name"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin-logout}">
+                            <span class="fa fa-sign-out"></span> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="row ">
+        <div class="col-md-2">
+            <div class="container-fluid">
+                <div class="col-md-3">
+                    <div id="sidebar">
+                        <div class="container-fluid tmargin">
+                            <div class="input-group">
+                                <!-- Placeholder for search (currently commented) -->
+                            </div>
+                        </div>
+                
+                        <ul class="nav navbar-nav side-bar">
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLySanPham}">
+                                <span class="fas fa-box">&nbsp;</span>Quản lý Sản phẩm</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLyDanhMuc}">
+                                <span class="fas fa-tasks">&nbsp;</span>Quản lý Danh Mục</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLyNhanHieu}">
+                                <span class="fas fa-flag">&nbsp;</span>Quản lý Nhãn hiệu</a>
+                            </li>
+                            <li class="side-bar main-menu">
+                                <a th:href="@{/admin/quanLyTaiKhoan}">
+                                <span class="fas fa-users">&nbsp;</span>Quản lý Tài khoản</a>
+                            </li>
+                            <li class="side-bar main-menu">
+                                <a th:href="@{/admin/quanLyLienHe}">
+                                <span class="fas fa-envelope">&nbsp;</span>Quản lý Liên Hệ</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/thongKe}">
+                                    <span class="fas fa-chart-line">&nbsp;</span>Thống kê</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/profile}">
+                                <span class="fas fa-user-circle">&nbsp;</span>Thông tin cá nhân</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="mt-5">
+                <div class="row mt-5">
+                    <div class="col-3 mt-3">
+                        <label for="danhmuc" class="form-control border-0" style="color: #00A465"><b>THÊM MỚI SẢN PHẨM (THEO DANH MỤC):</b></label>
+                    </div>
+                    <div class="col-3 mt-3">
+                        <select id="danhmuc" name="" class="form-select">
+                            <option value="" selected>Chọn một danh muc:</option>
+                            <option value="1" data-title="Laptop">Laptop</option>
+                            <option value="2" data-title="PC ĐỒNG BỘ & PC GAMING">PC ĐỒNG BỘ & PC GAMING</option>
+                            <option value="3" data-title="TB NGHE NHÌN & GIẢI TRÍ">TB NGHE NHÌN & GIẢI TRÍ</option>
+                            <option value="4" data-title="LINH KIỆN MÁY TÍNH">LINH KIỆN MÁY TÍNH</option>
+                            <option value="5" data-title="THIẾT BỊ LƯU TRỮ">THIẾT BỊ LƯU TRỮ</option>
+                            <option value="6" data-title="HIẾT BỊ MẠNG">THIẾT BỊ MẠNG</option>
+                            <option value="7" data-title="CAMERA QUAN SÁT">CAMERA QUAN SÁT</option>
+                            <option value="8" data-title="PHỤ KIỆN CÁC LOẠI">PHỤ KIỆN CÁC LOẠI</option>
+                            <option value="9" data-title="THIẾT BỊ VĂN PHÒNG">THIẾT BỊ VĂN PHÒNG</option>
+                        </select>
+                    </div>
+                    <div class="col"></div>
+                    <div class="col-3 mt-3">
+                        <!-- Ô tìm kiếm -->
+                        <div class="mb-3 group">
+                            <div class="row">
+                                <div class="col-1 mt-2">
+                                    <i class="fa-brands fa-searchengin fa-bounce fa-2xl" style="color: #63E6BE;"></i>
+                                </div>
+                                <div class="col">
+                                    <input type="text" id="searchByName" class="form-control w-100" placeholder="Tìm kiếm sản phẩm theo tên">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <table class="table table-striped table-bordered" id="table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Hình ảnh</th>
+                            <th>Id</th>
+                            <th>Tên SP</th>
+                            <th>Hãng sản xuất</th>
+                            <th>Đơn giá</th>
+                            <th>Số lượng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                    </tbody>
+                </table>
+
+                <div id="pagination" class="d-flex justify-content-center mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div class="modal fade" id="mymodal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="fs-3 fw-semibold" id="titlemodal"></p>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="id" class="form-label">Id</label>
+                                    <input type="text" class="form-control" id="id" readonly>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="name" class="form-label">Tên sản phẩm</label>
+                                    <input type="text" class="form-control" id="name">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="dongia" class="form-label">Đơn giá</label>
+                                    <input type="text" class="form-control" id="dongia">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="donvikho" class="form-label">Đon vị kho</label>
+                                    <input type="number" class="form-control" id="donvikho">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="donviban" class="form-label">Đơn Vị Bán</label>
+                                    <input type="number" class="form-control" id="donviban">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="thongtinbaohanh" class="form-label">Thông tin bảo hành</label>
+                                    <input type="text" class="form-control" id="thongtinbaohanh">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="manhinh" class="form-label">Màn Hình</label>
+                                    <input type="text" class="form-control" id="manhinh">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="hedieuhanh" class="form-label">Hệ Điều Hành</label>
+                                    <input type="text" class="form-control" id="hedieuhanh">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="cpu" class="form-label">CPU</label>
+                                    <input type="text" class="form-control" id="cpu">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="ram" class="form-label">RAM</label>
+                                    <input type="text" class="form-control" id="ram">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="thietke" class="form-label">Thiết Kế</label>
+                                    <input type="text" class="form-control" id="thietke">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="dungluongpin" class="form-label">Dung Lượng Pin</label>
+                                    <input type="text" class="form-control" id="dungluongpin">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="idhang" class="form-label">Hãng sản xuất</label>
+                                    <select name="" id="idhang" class="form-select">
+                                        <option value="2">Apple</option>
+                                        <option value="3">Asus</option>
+                                        <option value="4">Acer</option>
+                                        <option value="5">Dell</option>
+                                        <option value="6">Hp</option>
+                                        <option value="7">Lenovo</option>
+                                        <option value="8">MSI</option>
+                                        <option value="9">Masstel</option>
+                                        <option value="10">Haier</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label for="thongtinchung" class="form-label">Thông Tin Chung</label>
+                            <textarea class="form-control" id="thongtinchung"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="btnsubmit" data-bs-dismiss="modal">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="mymodal1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="fs-3 fw-semibold" id="titlemodal1"></p>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="id1" class="form-label">Id</label>
+                                    <input type="text" class="form-control" id="id1" readonly>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="name1" class="form-label">Tên sản phẩm</label>
+                                    <input type="text" class="form-control" id="name1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="dongia1" class="form-label">Đơn giá</label>
+                                    <input type="text" class="form-control" id="dongia1">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="donvikho1" class="form-label">Đon vị kho</label>
+                                    <input type="number" class="form-control" id="donvikho1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="thongtinbaohanh1" class="form-label">Thông tin bảo hành</label>
+                                    <input type="text" class="form-control" id="thongtinbaohanh1">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="idhang1" class="form-label">Hãng sản xuất</label>
+                                    <select name="" id="idhang1" class="form-select">
+                                        <option value="2">Apple</option>
+                                        <option value="3">Asus</option>
+                                        <option value="4">Acer</option>
+                                        <option value="5">Dell</option>
+                                        <option value="6">Hp</option>
+                                        <option value="7">Lenovo</option>
+                                        <option value="8">MSI</option>
+                                        <option value="9">Masstel</option>
+                                        <option value="10">Haier</option>
+                                    </select>
+                                </div>
+                        </div>
+                        <div class="mt-3">
+                            <label for="thongtinchung1" class="form-label">Thông Tin Chung</label>
+                            <textarea class="form-control" id="thongtinchung1"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="btnsubmit1" data-bs-dismiss="modal">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+    
+</div>
+
+    <script>
+        let sanphams = []; // Biến lưu trữ danh sách người dùng
+        let loadedData = false;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Lấy dữ liệu người dùng từ API
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/sanphams');
+                if (!response.ok) {
+                    throw new Error("Lỗi HTTP!");
+                }
+                const data = await response.json();
+                sanphams = data; // Gán dữ liệu trả về cho biến users
+                console.log(sanphams); // Thêm dòng này để kiểm tra dữ liệu đã được lấy đúng chưa
+                return data;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // Hàm hiển thị bảng sản phẩm theo trang
+        function displayTable(page) {
+            $("#table tbody").empty();
+            currentPage = page;
+
+            // Tính toán chỉ số bắt đầu và kết thúc cho các sản phẩm trong trang hiện tại
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedItems = sanphams.slice(startIndex, endIndex);
+
+            // Hiển thị sản phẩm trong trang hiện tại
+            paginatedItems.forEach(sanpham => {
+                const hangsanxuat = sanpham.hangSanXuat;
+                console.log(hangsanxuat);
+                console.log(hangsanxuat.tenHangSanXuat);
+                const tenHangSanXuat = hangsanxuat && hangsanxuat.tenHangSanXuat ? hangsanxuat.tenHangSanXuat : 'Không có thông tin';
+                let row = `
+                    <tr>
+                        <td><img src="/images/${sanpham.id}.png" class="img-responsive" style="height: 50px; width: 50px" /></td>
+                        <td>${sanpham.id}</td>
+                        <td>${sanpham.tenSanPham}</td>
+                        <td>${tenHangSanXuat}</td>
+                        <td>${sanpham.donGia}</td>
+                        <td>${sanpham.donViKho}</td>
+                        <td>
+                            <button class="btn btn-warning" onclick="hienthimodal(${sanpham.id})">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteSanpham(${sanpham.id})">Delete</button>
+                        </td>
+                    </tr>`;
+                $("#table tbody").append(row);
+            });
+            // Hiển thị nút chuyển trang
+            displayPagination();
+        }
+
+
+        // Hàm hiển thị các nút chuyển trang
+        function displayPagination() {
+            const pageCount = Math.ceil(sanphams.length / itemsPerPage);
+            let paginationHTML = '';
+
+            for (let i = 1; i <= pageCount; i++) {
+                paginationHTML += `<button class="btn ${i === currentPage ? 'btn-primary' : 'btn-secondary'} m-1" onclick="displayTable(${i})">${i}</button>`;
+            }
+            $("#pagination").html(paginationHTML);
+        }
+
+
+        // Khởi tạo bảng với dữ liệu
+        async function initTable() {
+            $("#table tbody").empty();
+
+            // Lấy dữ liệu nếu chưa được tải
+            if (!loadedData) {
+                const data = await fetchData();
+                if (data.length > 0) {
+                    loadedData = true;
+                }
+            }
+            displayTable(currentPage);
+        }
+        initTable();
+
+        
+        async function sua(id) {
+            console.log(id); // Màu xanh là Số, màu trắng là Chữ
+            let sanpham = sanphams.find(sanpham => sanpham.id === id);
+            console.log(sanpham);
+            const madanhmuc= sanpham.danhMuc.id;
+            const tendanhmuc= sanpham.danhMuc.tenDanhMuc;
+            console.log(madanhmuc);
+            console.log(tendanhmuc);
+
+            if(madanhmuc=== 1)
+            {
+                id= $("#id").val();
+                sanpham = {
+                    id: $("#id").val(),
+                    tenSanPham: $("#name").val(),
+                    donGia: $("#dongia").val(),
+                    donViKho: $("#donvikho").val(),
+                    donViBan: $("#donviban").val(),
+                    thongTinBaoHanh: $("#thongtinbaohanh").val(),
+                    manHinh: $("#manhinh").val(),
+                    heDieuHanh: $("#hedieuhanh").val(),
+                    cpu: $("#cpu").val(),
+                    ram: $("#ram").val(),
+                    thietKe: $("#thietke").val(),
+                    dungLuongPin: $("#dungluongpin").val(),
+                    thongTinChung: $("#thongtinchung").val(),
+                    hangSanXuat: {
+                        id: $("#idhang").val(),
+                        tenHangSanXuat: $("#idhang option:selected").text()
+                    },
+                    danhMuc: {
+                        id: madanhmuc,
+                        tenDanhMuc: tendanhmuc
+                    }
+                };
+            }
+            else
+            {
+                id= $("#id1").val();
+                sanpham = {
+                    id: $("#id1").val(),
+                    tenSanPham: $("#name1").val(),
+                    donGia: $("#dongia1").val(),
+                    donViKho: $("#donvikho1").val(),
+                    thongTinBaoHanh: $("#thongtinbaohanh1").val(),
+                    thongTinChung: $("#thongtinchung1").val(),
+                    hangSanXuat: {
+                        id: $("#idhang1").val(),
+                        tenHangSanXuat: $("#idhang1 option:selected").text()
+                    },
+                    danhMuc: {
+                        id: madanhmuc,
+                        tenDanhMuc: tendanhmuc
+                    }
+                };
+            }
+            console.log("Truoc khi gui lên (Sửa PUT): ", sanpham);
+
+            try {
+                // Sửa (PUT)
+                const response = await fetch(`/api/sanphams/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sanpham)  // Chỉ gửi các trường không bao gồm hình ảnh
+                });
+                if (response.ok) {
+                    sanphams = sanphams.map(p => (p.id == id ? sanpham : p));
+                    console.log("Sau khi gui len (Sửa PUT): ", sanpham);
+                } else {
+                    console.error("Failed to update product.");
+                }
+                fetchData();
+                initTable(); // cập nhật lại bảng hiển thị
+            } catch (error) {
+                console.error("Error:", error);
+            }
+        }
+
+
+
+
+
+
+
+        async function them() {
+            const chon= $("#danhmuc").val();
+            var sanpham= null;
+            if(chon=== "1")
+            {
+                sanpham = {
+                    id: $("#id").val(),
+                    tenSanPham: $("#name").val(),
+                    donGia: $("#dongia").val(),
+                    donViKho: $("#donvikho").val(),
+                    donViBan: $("#donviban").val(),
+                    thongTinBaoHanh: $("#thongtinbaohanh").val(),
+                    manHinh: $("#manhinh").val(),
+                    heDieuHanh: $("#hedieuhanh").val(),
+                    cpu: $("#cpu").val(),
+                    ram: $("#ram").val(),
+                    thietKe: $("#thietke").val(),
+                    dungLuongPin: $("#dungluongpin").val(),
+                    thongTinChung: $("#thongtinchung").val(),
+                    hangSanXuat: {
+                        id: $("#idhang").val(),
+                        tenHangSanXuat: $("#idhang option:selected").text()
+                    },
+                    danhMuc: {
+                        id: $("#danhmuc").val(),
+                        tenDanhMuc: $("#danhmuc option:selected").text()
+                    }
+                };
+            }
+            else
+            {
+                sanpham = {
+                    id: $("#id1").val(),
+                    tenSanPham: $("#name1").val(),
+                    donGia: $("#dongia1").val(),
+                    donViKho: $("#donvikho1").val(),
+                    thongTinBaoHanh: $("#thongtinbaohanh1").val(),
+                    thongTinChung: $("#thongtinchung1").val(),
+                    hangSanXuat: {
+                        id: $("#idhang1").val(),
+                        tenHangSanXuat: $("#idhang1 option:selected").text()
+                    },
+                    danhMuc: {
+                        id: $("#danhmuc").val(),
+                        tenDanhMuc: $("#danhmuc option:selected").text()
+                    }
+                };
+            }
+            console.log("Truoc khi gui lên (Thêm POST): ", sanpham);
+
+            try {
+                // Thêm (POST)
+                const response = await fetch('/api/sanphams', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sanpham)  // Chỉ gửi các trường không bao gồm hình ảnh
+                });
+                if (response.ok) {
+                    const sanphammoi = await response.json();
+                    console.log("Sau khi gui len (Thêm POST): ", sanphammoi);
+                    sanphams.push(sanphammoi);
+                } else {
+                    console.error("Failed to add product.");
+                }
+
+                initTable(); // cập nhật lại bảng hiển thị
+            } catch (error) {
+                console.error("Error:", error);
+            }
+        }
+
+
+
+
+
+
+
+
+        // Xóa người dùng và cập nhật lại bảng
+        async function deleteSanpham(id) {
+            const response = await fetch(`/api/sanphams/${id}`, {
+                method: 'DELETE',
+            });
+            if (response.ok) {
+                sanphams = sanphams.filter(sanpham => sanpham.id !== id);
+                initTable(); // Tải lại bảng sau khi xóa
+            } else {
+                console.error("Failed to delete user.");
+            }
+        }
+
+
+        // Hiển thị thông tin người dùng trong modal để sửa
+        function displayInfo(id) {
+            console.log("displayInfo", id);
+            let selectedSanpham = sanphams.find(sanpham => sanpham.id === id);
+            console.log("displayInfo", selectedSanpham);
+            
+            if (selectedSanpham) {
+                if (selectedSanpham.danhMuc && selectedSanpham.danhMuc.id === 1) {
+                    $("#id").val(selectedSanpham.id);
+                    $("#name").val(selectedSanpham.tenSanPham);
+                    $("#dongia").val(selectedSanpham.donGia);
+                    $("#donvikho").val(selectedSanpham.donViKho);
+                    $("#donviban").val(selectedSanpham.donViBan);
+                    $("#thongtinbaohanh").val(selectedSanpham.thongTinBaoHanh);
+                    $("#manhinh").val(selectedSanpham.manHinh);
+                    $("#hedieuhanh").val(selectedSanpham.heDieuHanh);
+                    $("#cpu").val(selectedSanpham.cpu);
+                    $("#ram").val(selectedSanpham.ram);
+                    $("#thietke").val(selectedSanpham.thietKe);
+                    $("#dungluongpin").val(selectedSanpham.dungLuongPin);
+                    $("#thongtinchung").val(selectedSanpham.thongTinChung);
+                    $("#idhang").val(selectedSanpham.hangSanXuat.id);
+                } else {
+                    $("#id1").val(selectedSanpham.id);
+                    $("#name1").val(selectedSanpham.tenSanPham);
+                    $("#dongia1").val(selectedSanpham.donGia);
+                    $("#donvikho1").val(selectedSanpham.donViKho);
+                    $("#thongtinbaohanh1").val(selectedSanpham.thongTinBaoHanh);
+                    $("#thongtinchung1").val(selectedSanpham.thongTinChung);
+                    $("#idhang1").val(selectedSanpham.hangSanXuat.id);
+                }
+            }
+            
+        }
+
+
+        // Đặt lại modal để thêm người dùng mới
+        function resetModal() {
+            $("#id").val("");
+            $("#name").val("");
+            $("#dongia").val("");
+            $("#donvikho").val("");
+            $("#donviban").val("");
+            $("#thongtinbaohanh").val("");
+            $("#manhinh").val("");
+            $("#hedieuhanh").val("");
+            $("#cpu").val("");
+            $("#ram").val("");
+            $("#thietke").val("");
+            $("#dungluongpin").val("");
+            $("#thongtinchung").val("");
+
+            $("#id1").val("");
+            $("#name1").val("");
+            $("#dongia1").val("");
+            $("#donvikho1").val("");
+            $("#thongtinbaohanh1").val("");
+            $("#thongtinchung1").val("");
+        }
+
+        $("#danhmuc").change(function()
+        {
+            const chon= $(this).val();
+            const title= $(this).find("option:selected").data("title");
+            title1= 'Thêm mới sản phẩm danh mục <span style="color: #00A465">' + title + '</span>';
+            
+            resetModal();
+
+            if(chon=== "1")
+            {
+                $("#titlemodal").html(title1);
+                document.getElementById("btnsubmit").setAttribute("onclick", `them()`);
+                $("#mymodal").modal("show");
+            }
+            else
+            {
+                $("#titlemodal1").html(title1);
+                document.getElementById("btnsubmit1").setAttribute("onclick", `them()`);
+                $("#mymodal1").modal("show");
+            }
+        });
+
+        function hienthimodal(id)
+        {
+            console.log("hienthimodal", id);
+            const sanpham= sanphams.find(sanpham => sanpham.id===id);
+            console.log("hienthimodal", sanpham);
+            const title= sanpham.danhMuc.tenDanhMuc;
+            
+            title1= 'Thêm mới sản phẩm danh mục <span style="color: #00A465">' + title + '</span>';
+            if (sanpham) {
+                if (sanpham.danhMuc && sanpham.danhMuc.id === 1) {
+                    $("#titlemodal").html(title1);
+                    document.getElementById("btnsubmit").setAttribute("onclick", `sua(${id})`);
+                    $("#mymodal").modal("show");
+                } else {
+                    $("#titlemodal1").html(title1);
+                    document.getElementById("btnsubmit1").setAttribute("onclick", `sua(${id})`);
+                    $("#mymodal1").modal("show");
+                }
+            }
+            displayInfo(id);
+        }
+
+
+
+        // Event khi nhấn phím vào ô tìm kiếm
+        $(document).on('keyup', '#searchByName', async function(event) {
+            event.preventDefault();
+            var searchQuery = $('#searchByName').val().toLowerCase(); // Lấy giá trị từ ô tìm kiếm và chuyển về chữ thường
+            console.log(searchQuery); // Xem giá trị tìm kiếm
+
+            if (searchQuery !== '') {
+                // Gọi API tìm kiếm theo tên sản phẩm
+                const response = await fetch(`/api/sanphams/search?tenSanPham=${searchQuery}`);
+                const sanPhams = await response.json();
+                
+                // Cập nhật danh sách sản phẩm
+                sanphams = sanPhams;
+                
+                // Hiển thị bảng sản phẩm
+                displayTable(currentPage);
+            } else {
+                // Nếu không có từ khóa tìm kiếm, reset lại danh sách sản phẩm và hiển thị lại bảng đầy đủ
+                const data = await fetchData();
+                sanphams = data;
+                displayTable(currentPage);
+            }
+        });
+
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý tài khoản</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+    <style>
+        #sidebar {
+            position: fixed;  /* Đặt sidebar cố định bên trái */
+            top: 0;
+            left: 0;
+            width: 250px;  /* Điều chỉnh chiều rộng */
+            height: 100%;  /* Full chiều cao màn hình */
+            background-color: #2a2e33;  /* Màu nền */
+            color: white;  /* Màu chữ */
+            padding-top: 20px;  /* Khoảng cách từ trên xuống */
+        }
+
+        .side-bar {
+            list-style-type: none;
+            margin-top: 20px;
+            margin-left: 15px;
+            padding: 1px;
+        }
+
+        .side-bar a {
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .side-bar a:hover {
+            background-color: #575757;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/admin/xinChao}">Laptop Shop - Trang Quản Trị</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/profile}">
+                            <span class="fa fa-user"></span> Xin chào: <span sec:authentication="name"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin-logout}">
+                            <span class="fa fa-sign-out"></span> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="row ">
+        <div class="col-md-2">
+            <div class="container-fluid">
+                <div class="col-md-3">
+                    <div id="sidebar">
+                        <div class="container-fluid tmargin">
+                            <div class="input-group">
+                                <!-- Placeholder for search (currently commented) -->
+                            </div>
+                        </div>
+                
+                        <ul class="nav navbar-nav side-bar">
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLySanPham}">
+                                <span class="fas fa-box">&nbsp;</span>Quản lý Sản phẩm</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLyDanhMuc}">
+                                <span class="fas fa-tasks">&nbsp;</span>Quản lý Danh Mục</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/quanLyNhanHieu}">
+                                <span class="fas fa-flag">&nbsp;</span>Quản lý Nhãn hiệu</a>
+                            </li>
+                            <li class="side-bar main-menu">
+                                <a th:href="@{/admin/quanLyTaiKhoan}">
+                                <span class="fas fa-users">&nbsp;</span>Quản lý Tài khoản</a>
+                            </li>
+                            <li class="side-bar main-menu">
+                                <a th:href="@{/admin/quanLyLienHe}">
+                                <span class="fas fa-envelope">&nbsp;</span>Quản lý Liên Hệ</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/thongKe}">
+                                    <span class="fas fa-chart-line">&nbsp;</span>Thống kê</a>
+                            </li>
+                            <li class="side-bar">
+                                <a th:href="@{/admin/profile}">
+                                <span class="fas fa-user-circle">&nbsp;</span>Thông tin cá nhân</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="mt-5">
+                <div class="row mt-5">
+                    <div class="col-3 mt-3">
+                        <label for="danhmuc" class="form-control border-0" style="color: #00A465"><b>THÊM MỚI SẢN PHẨM (THEO DANH MỤC):</b></label>
+                    </div>
+                    <div class="col-3 mt-3">
+                        <button type="button" class="btn btn-success" onclick="thietlapModalthem()">Thêm Tài Khoản</button>
+                    </div>
+                    <div class="col"></div>
+                    <div class="col-3 mt-3">
+                        <!-- Ô tìm kiếm -->
+                        <div class="mb-3 group">
+                            <div class="row">
+                                <div class="col-1 mt-2">
+                                    <i class="fa-brands fa-searchengin fa-bounce fa-2xl" style="color: #63E6BE;"></i>
+                                </div>
+                                <div class="col">
+                                    <input type="text" id="searchByName" class="form-control w-100" placeholder="Tìm kiếm sản phẩm theo tên">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <table class="table table-striped table-bordered" id="table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Họ Tên</th>
+                            <th>Email</th>
+                            <th>Số Điện Thoại</th>
+                            <th>Địa Chỉ</th>
+                            <th>Vai Trò</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                    </tbody>
+                </table>
+
+                <div id="pagination" class="d-flex justify-content-center mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div class="modal fade" id="mymodal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="fs-3 fw-semibold" id="titlemodal"></p>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="id" class="form-label">Id</label>
+                                    <input type="text" class="form-control" id="id" readonly>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="name" class="form-label">Họ Tên</label>
+                                    <input type="text" class="form-control" id="name">
+                                    <span id="nametb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="sdt" class="form-label">Số Điện Thoại</label>
+                                    <input type="text" class="form-control" id="sdt">
+                                    <span id="sdttb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="diachi" class="form-label">Địa Chỉ</label>
+                                    <input type="text" class="form-control" id="diachi">
+                                    <span id="diachitb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="text" class="form-control" id="email">
+                                    <span id="emailtb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="matkhau" class="form-label">Mật Khẩu</label>
+                                    <input type="text" class="form-control" id="matkhau">
+                                    <span id="matkhautb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="nhaclaimatkhau" class="form-label">Nhắc Lại Mật Khẩu</label>
+                                    <input type="text" class="form-control" id="nhaclaimatkhau">
+                                    <span id="nhaclaimatkhautb" class="error-msg" style="color: red">&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mt-3">
+                                    <label for="idvaitro" class="form-label">Vai Trò:</label> <br>
+                                    <div class="row">
+                                        <div class="col-3">
+                                            <input type="checkbox" name="idvaitro" value="1"> ROLE_ADMIN
+                                        </div>
+                                        <div class="col-3">
+                                            <input type="checkbox" name="idvaitro" value="2"> ROLE_MEMBER
+                                        </div>
+                                        <div class="col-3">
+                                            <input type="checkbox" name="idvaitro" value="3"> ROLE_SHIPPER
+                                        </div>
+                                        <div class="col"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="btnsubmit">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+    
+</div>
+
+    <script>
+        let nguoidungs = []; // Biến lưu trữ danh sách người dùng
+        let vaitros= [];
+        let loadedData = false;
+        let loadedVaitro= false;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Lấy dữ liệu người dùng từ API
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/nguoidungs');
+                if (!response.ok) {
+                    throw new Error("Lỗi HTTP!");
+                }
+                const data = await response.json();
+                nguoidungs = data; // Gán dữ liệu trả về cho biến nguoidungs
+                console.log(nguoidungs); // Thêm dòng này để kiểm tra dữ liệu đã được lấy đúng chưa
+                return data;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function fetchVaitro() {
+            try {
+                const response = await fetch('/api/vaitros');
+                if (!response.ok) {
+                    throw new Error("Lỗi HTTP!");
+                }
+                const data = await response.json();
+                vaitros = data; // Gán dữ liệu trả về cho biến nguoidungs
+                console.log(vaitros); // Thêm dòng này để kiểm tra dữ liệu đã được lấy đúng chưa
+                return data;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // Hàm hiển thị bảng sản phẩm theo trang
+        function displayTable(page) {
+            $("#table tbody").empty();
+            currentPage = page;
+
+            // Tính toán chỉ số bắt đầu và kết thúc cho các sản phẩm trong trang hiện tại
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedItems = nguoidungs.slice(startIndex, endIndex);
+
+            // Hiển thị sản phẩm trong trang hiện tại
+            paginatedItems.forEach(nguoidung => {
+                const vaitros = nguoidung.vaiTro; // Mảng các Vai Trò
+                console.log(vaitros);
+                const tenvaitroArray= vaitros && vaitros.length > 0 ? vaitros.map(vaitro => vaitro.tenVaiTro) : ["Không có thông tin"];
+                const tenvaitroString= tenvaitroArray.join("<br>");
+                console.log(tenvaitroString);
+                let row = `
+                    <tr>
+                        <td>${nguoidung.id}</td>
+                        <td>${nguoidung.hoTen}</td>
+                        <td>${nguoidung.email}</td>
+                        <td>${nguoidung.soDienThoai}</td>
+                        <td>${nguoidung.diaChi}</td>
+                        <td>${tenvaitroString}</td>
+                        <td>
+                            <button class="btn btn-warning" onclick="hienthimodal(${nguoidung.id})">Edit</button>
+                            <button class="btn btn-danger" onclick="xoa(${nguoidung.id})">Delete</button>
+                        </td>
+                    </tr>`;
+                $("#table tbody").append(row);
+            });
+            // Hiển thị nút chuyển trang
+            displayPagination();
+        }
+
+
+        // Hàm hiển thị các nút chuyển trang
+        function displayPagination() {
+            const pageCount = Math.ceil(nguoidungs.length / itemsPerPage);
+            let paginationHTML = '';
+
+            for (let i = 1; i <= pageCount; i++) {
+                paginationHTML += `<button class="btn ${i === currentPage ? 'btn-primary' : 'btn-secondary'} m-1" onclick="displayTable(${i})">${i}</button>`;
+            }
+            $("#pagination").html(paginationHTML);
+        }
+
+
+        // Khởi tạo bảng với dữ liệu
+        async function initTable() {
+            $("#table tbody").empty();
+
+            // Lấy dữ liệu nếu chưa được tải
+            if (!loadedData) {
+                const data = await fetchData();
+                if (data.length > 0) {
+                    loadedData = true;
+                }
+            }
+            if (!loadedVaitro) {
+                const data = await fetchVaitro();
+                if (data.length > 0) {
+                    loadedData = true;
+                }
+            }
+
+            displayTable(currentPage);
+        }
+        initTable();
+
+        
+        async function sua(id) {
+            if(kiemtrasua())
+            {
+                $("#mymodal").modal("hide");
+                console.log(id); // Màu xanh là Số, màu trắng là Chữ
+            
+                const mangidvaitro= $('input[name="idvaitro"]:checked').map(function() {
+                    return $(this).val();
+                }).get();
+                console.log(mangidvaitro);
+
+                const mangvaitro= [];
+                for(let i= 0; i<mangidvaitro.length; i++)
+                {
+                    const vaitro= vaitros.find(vaitro => vaitro.id=== parseInt(mangidvaitro[i]));
+                    mangvaitro.push(vaitro);
+                }
+                console.log(mangvaitro);
+
+                
+                const nguoidung = {
+                    id: $("#id").val(),
+                    hoTen: $("#name").val(),
+                    soDienThoai: $("#sdt").val(),
+                    diaChi: $("#diachi").val(),
+                    email: $("#email").val(),
+                    password: $("#matkhau").val(),
+                    confirmPassword: $("#nhaclaimatkhau").val(),
+                    vaiTro: mangvaitro
+                };
+
+                // if (nguoidung.password !== nguoidung.confirmPassword) {
+                //     alert("Mật khẩu và Nhắc lại mật khẩu không khớp!");
+                //     return;
+                // }
+                
+                console.log("Truoc khi gui lên (Sửa PUT): ", nguoidung);
+
+                try {
+                    // Sửa (PUT)
+                    const response = await fetch(`/api/nguoidungs/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(nguoidung)  // Chỉ gửi các trường không bao gồm hình ảnh
+                    });
+                    if (response.ok) {
+                        nguoidungs = nguoidungs.map(p => (p.id == id ? nguoidung : p));
+                        console.log("Sau khi gui len (Sửa PUT): ", nguoidung);
+                    } else {
+                        console.error("Failed to update product.");
+                    }
+                    fetchData();
+                    initTable(); // cập nhật lại bảng hiển thị
+                } catch (error) {
+                    console.error("Error:", error);
+                }
+            }
+        }
+
+
+
+
+
+
+
+        async function them() {
+            if(kiemtrathem())
+            {
+                $("#mymodal").modal("hide");
+
+                const mangidvaitro= $('input[name="idvaitro"]:checked').map(function() {
+                return $(this).val();
+                }).get();
+                console.log(mangidvaitro);
+
+                const mangvaitro= [];
+                for(let i= 0; i<mangidvaitro.length; i++)
+                {
+                    const vaitro= vaitros.find(vaitro => vaitro.id=== parseInt(mangidvaitro[i]));
+                    mangvaitro.push(vaitro);
+                }
+                console.log(mangvaitro);
+
+                const nguoidung = {
+                    hoTen: $("#name").val(),
+                    soDienThoai: $("#sdt").val(),
+                    diaChi: $("#diachi").val(),
+                    email: $("#email").val(),
+                    password: $("#matkhau").val(),
+                    confirmPassword: $("#nhaclaimatkhau").val(),
+                    vaiTro: mangvaitro
+                };
+
+                // if (nguoidung.password !== nguoidung.confirmPassword) {
+                //     alert("Mật khẩu và Nhắc lại mật khẩu không khớp!");
+                //     return;
+                // }
+                
+                console.log("Truoc khi gui lên (Thêm POST): ", nguoidung);
+
+                try {
+                    // Thêm (POST)
+                    const response = await fetch('/api/nguoidungs', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(nguoidung)  // Chỉ gửi các trường không bao gồm hình ảnh
+                    });
+                    if (response.ok) {
+                        const nguoidungmoi = await response.json();
+                        console.log("Sau khi gui len (Thêm POST): ", nguoidungmoi);
+                        nguoidungs.push(nguoidungmoi);
+                    } else {
+                        console.error("Failed to add product.");
+                        alert("Thêm thất bại! Vui lòng kiểm tra lại dữ liệu.");
+                    }
+
+                    initTable(); // cập nhật lại bảng hiển thị
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Có lỗi xảy ra khi thêm người dùng.");
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+        // Xóa người dùng và cập nhật lại bảng
+        async function xoa(id) {
+            const response = await fetch(`/api/nguoidungs/${id}`, {
+                method: 'DELETE',
+            });
+            if (response.ok) {
+                nguoidungs = nguoidungs.filter(nguoidung => nguoidung.id !== id);
+                initTable(); // Tải lại bảng sau khi xóa
+            } else {
+                console.error("Failed to delete NguoiDung.");
+            }
+        }
+
+
+        // Hiển thị thông tin người dùng trong modal để sửa
+        function displayInfo(id) {
+            console.log("displayInfo", id);
+            let selectedNguoidung = nguoidungs.find(nguoidung => nguoidung.id === id);
+            console.log("displayInfo", selectedNguoidung);
+
+            const selectedVaitro= selectedNguoidung.vaiTro;
+            console.log(selectedVaitro);
+
+            $('input[name="idvaitro"]').prop("checked", false);
+            for(let i=0; i<selectedVaitro.length; i++)
+            {
+
+                $(`input[name="idvaitro"][value="${selectedVaitro[i].id}"]`).prop("checked", true);
+            }
+            
+            $("#id").val(selectedNguoidung.id);
+            $("#name").val(selectedNguoidung.hoTen);
+            $("#sdt").val(selectedNguoidung.soDienThoai);
+            $("#diachi").val(selectedNguoidung.diaChi);
+            $("#email").val(selectedNguoidung.email);
+            $("#matkhau").val(selectedNguoidung.password);
+            $("#nhaclaimatkhau").val(selectedNguoidung.confirmPassword);
+            
+        }
+
+
+        // Đặt lại modal để thêm người dùng mới
+        function resetModal() {
+            // Xóa tất cả thông báo lỗi cũ
+            $(".error-msg").html("");
+
+            $("#id").val("");
+            $("#name").val("");
+            $("#sdt").val("");
+            $("#diachi").val("");
+            $("#email").val("");
+            $("#matkhau").val("");
+            $("#nhaclaimatkhau").val("");
+            $('input[name="idvaitro"]').prop("checked", false);
+        }
+
+
+        function thietlapModalthem()
+        {
+            title= 'Thêm Mới Tài Khoản';
+            
+            resetModal();
+
+            $("#titlemodal").html(title);
+            document.getElementById("btnsubmit").setAttribute("onclick", `them()`);
+            $("#mymodal").modal("show");
+        };
+
+
+        function hienthimodal(id)
+        {
+            console.log("hienthimodal", id);
+            const nguoidung= nguoidungs.find(nguoidung => nguoidung.id===id);
+            console.log("hienthimodal", nguoidung);
+            
+            title= 'Chỉnh Sửa Tài Khoản';
+            if (nguoidung) {
+                $("#titlemodal").html(title);
+                document.getElementById("btnsubmit").setAttribute("onclick", `sua(${id})`);
+                $("#mymodal").modal("show");
+            }
+            displayInfo(id);
+        }
+
+
+
+        // Event khi nhấn phím vào ô tìm kiếm
+        $(document).on('keyup', '#searchByName', async function(event) {
+            event.preventDefault();
+            var searchQuery = $('#searchByName').val().toLowerCase(); // Lấy giá trị từ ô tìm kiếm và chuyển về chữ thường
+            console.log(searchQuery); // Xem giá trị tìm kiếm
+
+            if (searchQuery !== '') {
+                // Gọi API tìm kiếm theo tên sản phẩm
+                const response = await fetch(`/api/nguoidungs/search?hoTen=${searchQuery}`);
+                const nguoiDungs = await response.json();
+                
+                // Cập nhật danh sách sản phẩm
+                nguoidungs = nguoiDungs;
+                
+                // Hiển thị bảng sản phẩm
+                displayTable(currentPage);
+            } else {
+                // Nếu không có từ khóa tìm kiếm, reset lại danh sách sản phẩm và hiển thị lại bảng đầy đủ
+                const data = await fetchData();
+                nguoidungs = data;
+                displayTable(currentPage);
+            }
+        });
+
+
+
+
+        function kiemtrathem() {
+            let hopLe = true;
+
+            $("#nametb").html("");
+            $("#sdttb").html("");
+            $("#diachitb").html("");
+            $("#emailtb").html("");
+            $("#matkhautb").html("");
+            $("#nhaclaimatkhautb").html("");
+
+            // Kiểm tra Họ Tên
+            if ($("#name").val().trim() === "") {
+                $("#nametb").html("Vui lòng nhập Họ Tên.");
+                $("#name").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Số Điện Thoại
+            const phonePattern = /^[0-9]{10,11}$/;
+            if ($("#sdt").val().trim() === "") {
+                $("#sdttb").html("Vui lòng nhập Số Điện Thoại.");
+                if (hopLe) $("#sdt").focus();
+                hopLe = false;
+            } else if (!phonePattern.test($("#sdt").val().trim())) {
+                $("#sdttb").html("Số Điện Thoại không hợp lệ (10-11 chữ số).");
+                if (hopLe) $("#sdt").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Địa Chỉ
+            if ($("#diachi").val().trim() === "") {
+                $("#diachitb").html("Vui lòng nhập Địa Chỉ.");
+                if (hopLe) $("#diachi").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if ($("#email").val().trim() === "") {
+                $("#emailtb").html("Vui lòng nhập Email.");
+                if (hopLe) $("#email").focus(); // Chỉ focus nếu chưa focus vào trường trước
+                hopLe = false;
+            } else if (!emailPattern.test($("#email").val().trim())) {
+                $("#emailtb").html("Email không hợp lệ.");
+                if (hopLe) $("#email").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Mật Khẩu
+            if ($("#matkhau").val().trim() === "") {
+                $("#matkhautb").html("Vui lòng nhập Mật Khẩu.");
+                if (hopLe) $("#matkhau").focus();
+                hopLe = false;
+            } else if ($("#matkhau").val().trim().length < 6 || $("#matkhau").val().trim().length > 32) {
+                $("#matkhautb").html("Mật Khẩu phải từ 6 đến 32 ký tự.");
+                if (hopLe) $("#matkhau").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Nhập Lại Mật Khẩu
+            if ($("#nhaclaimatkhau").val().trim() === "") {
+                $("#nhaclaimatkhautb").html("Vui lòng nhập lại Mật Khẩu.");
+                if (hopLe) $("#nhaclaimatkhau").focus();
+                hopLe = false;
+            } else if ($("#nhaclaimatkhau").val().trim() !== $("#matkhau").val().trim()) {
+                $("#nhaclaimatkhautb").html("Mật Khẩu không khớp.");
+                if (hopLe) $("#nhaclaimatkhau").focus();
+                hopLe = false;
+            }
+
+            return hopLe; // Trả về true nếu tất cả các kiểm tra đều hợp lệ
+        }
+
+        function kiemtrasua() {
+            let hopLe = true;
+
+            $("#nametb").html("");
+            $("#sdttb").html("");
+            $("#diachitb").html("");
+            $("#emailtb").html("");
+            $("#matkhautb").html("");
+            $("#nhaclaimatkhautb").html("");
+
+            // Kiểm tra Họ Tên
+            if ($("#name").val().trim() === "") {
+                $("#nametb").html("Vui lòng nhập Họ Tên.");
+                $("#name").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Số Điện Thoại
+            const phonePattern = /^[0-9]{10,11}$/;
+            if ($("#sdt").val().trim() === "") {
+                $("#sdttb").html("Vui lòng nhập Số Điện Thoại.");
+                if (hopLe) $("#sdt").focus();
+                hopLe = false;
+            } else if (!phonePattern.test($("#sdt").val().trim())) {
+                $("#sdttb").html("Số Điện Thoại không hợp lệ (10-11 chữ số).");
+                if (hopLe) $("#sdt").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Địa Chỉ
+            if ($("#diachi").val().trim() === "") {
+                $("#diachitb").html("Vui lòng nhập Địa Chỉ.");
+                if (hopLe) $("#diachi").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if ($("#email").val().trim() === "") {
+                $("#emailtb").html("Vui lòng nhập Email.");
+                if (hopLe) $("#email").focus(); // Chỉ focus nếu chưa focus vào trường trước
+                hopLe = false;
+            } else if (!emailPattern.test($("#email").val().trim())) {
+                $("#emailtb").html("Email không hợp lệ.");
+                if (hopLe) $("#email").focus();
+                hopLe = false;
+            }
+
+            // Kiểm tra Mật Khẩu
+            if($("#matkhau").val().trim()!= "")
+            {
+                if ($("#matkhau").val().trim().length < 6 || $("#matkhau").val().trim().length > 32) {
+                    $("#matkhautb").html("Mật Khẩu phải từ 6 đến 32 ký tự.");
+                    if (hopLe) $("#matkhau").focus();
+                    hopLe = false;
+                }
+            }
+
+            // Kiểm tra Nhập Lại Mật Khẩu
+            if($("#nhaclaimatkhau").val().trim()!= "" || $("#matkhau").val().trim()!= "")
+            {
+                if ($("#nhaclaimatkhau").val().trim() !== $("#matkhau").val().trim()) {
+                    $("#nhaclaimatkhautb").html("Mật Khẩu không khớp.");
+                    if (hopLe) $("#nhaclaimatkhau").focus();
+                    hopLe = false;
+                }
+            }
+
+            return hopLe; // Trả về true nếu tất cả các kiểm tra đều hợp lệ
+        }
+
+
+    </script>
+</body>
+
+</html>
+

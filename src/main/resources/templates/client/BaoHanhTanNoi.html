@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miễn Phí Vận Chuyển</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/fontawesome.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+    
+
+    <style>
+        #searchByName
+        {
+            border-radius: 2px;
+            border: none;
+            border-bottom: solid 1px rgb(218, 195, 195);
+            outline: none;
+            width: 200px;
+            background-color: #171615;
+            color: white;
+            
+        }
+
+        #searchByName:focus
+        {
+            border-bottom: solid 1px rgb(48, 132, 66);
+        }
+
+        #nav1
+        {
+            background-color: #171615;
+            height: 60px;
+            padding: 0px;
+        }
+
+        .menu {
+        font-family: 'Titillium Web';
+        text-transform: uppercase;
+        text-align: center;
+        font-weight: 600;
+        }
+
+        .menu * {
+        box-sizing: border-box;
+        transition: all .35s ease;
+        }
+
+        .menu li {
+        display: inline-block;
+        list-style: outside none none;
+        margin: .2em 1em;
+        padding: 0;
+        }
+
+        .menu a {
+        padding: .4em .4em;
+        color: white;
+        position: relative;
+        text-decoration: none;
+        font-size: 16px;
+        }
+
+        .menu a::before,
+        .menu a::after {
+        content: '';
+        height: 24px;
+        width: 24px;
+        position: absolute;
+        transition: all .35s ease;
+        opacity: 0;
+        }
+
+        .menu a::before {
+        content: '';
+        right: 0;
+        top: 0;
+        border-top: 3px solid #3E8914;
+        border-right: 3px solid #2E640F;
+        transform: translate(-100%, 50%);
+        }
+
+        .menu a:after {
+        content: '';
+        left: 0;
+        bottom: 0;
+        border-bottom: 3px solid #2E640F;
+        border-left: 3px solid #3E8914;
+        transform: translate(100%, -50%)
+        }
+
+        .menu a:hover:before,
+        .menu a:hover:after{
+        transform: translate(0,0);
+        opacity: 1;
+        }
+
+        .menu a:hover {
+        color: #3DA35D;
+        }
+
+        .naungay>a:hover
+        {
+            color: #209e48;
+            background-color: white;
+            border: dashed 1px rgb(134, 194, 143);
+            width: 120px;
+            transition: 1s;
+        }
+
+
+        #menu li {
+            
+            display: inline-block;
+            position: relative;
+        }
+
+        #menu ul li a {
+            
+            text-decoration: none;
+            display: block; 
+        }
+
+        .sub-menu {
+            display: none;
+            position: absolute;
+        }
+        #menu li:hover .sub-menu{
+            display: block;
+        }
+
+        #myMenu
+        {
+            margin-top: 14px;
+            padding: 0px;
+            list-style-type: none;
+            background-color: #171615d9;
+            padding-left: 4px;
+            border-radius: 0px 0px 10px 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            box-shadow: -4px 4px 6px rgb(51, 50, 50);
+            text-align: left;
+            display: none;
+            width: 250px;
+            max-height: 600px;
+            /*Đặtkíchthướctốiđachodanhsách*/overflow-y: auto;
+            /* Cho phép cuộn dọc khi danh sách vượt quá kích thước tối đa */
+        }
+
+        #myMenu>li
+        {
+            width: 100%;
+            margin: 0px;
+        }
+
+        #myMenu li a {
+            padding: 8px;
+            text-decoration: none;
+            color: rgb(48, 132, 66);
+            
+            
+            font-size: 20px;
+            display: block !important;
+        }
+
+        #myMenu li a:hover {
+            background-color: rgb(48, 132, 66);
+            color: white;
+            text-shadow: 2px 2px 2px rgb(223, 208, 208);
+            font-weight: bold;
+            transition: background-color 2s ease, color 0.8s ease;
+            /*Hiệuứnghover*/
+        }
+
+        #myMenu::-webkit-scrollbar {
+            width: 2px; /* Độ rộng của thanh cuộn */
+            height: 2px;
+        }
+
+        #myMenu::-webkit-scrollbar-thumb {
+            background-color: rgb(225, 166, 166); /* Màu của nút cuộn */
+            border-radius: 4px; /* Bo tròn nút cuộn */
+        }
+
+        #myMenu::-webkit-scrollbar-track {
+            background-color: #171615; /* Màu nền của thanh cuộn */
+        }
+
+        footer
+        {
+            background-color:#171615;
+            width: 100%;
+            height: auto;
+            padding: 30px;
+        }
+
+        .danhmuc:hover
+        {
+            color: rgb(48, 132, 66);
+            background-color: rgb(221, 216, 226);
+            border-radius: 8px;
+            transition: 1s;
+            -webkit-transition: 1s;
+            -moz-transition: 1s;
+            -ms-transition: 1s;
+            -o-transition: 1s;
+        }
+
+        .text
+        {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-line-clamp: 1;
+        }
+
+
+    </style>
+</head>
+
+<body style="background-color: #f3f4f6">
+    <nav id="nav1" class="fixed-top pt-2">
+        <div class="container-fluid" >
+            <div class="row">
+                    <ul class="nav justify-content-center menu w-100">
+                        <li class="nav-item"><a class="nav-link" href="/trangchu" style="background-color: #303030; border-radius: 10px 0px 10px 0px">TRANG CHỦ</a></li>
+                        <li class="nav-item m-0">
+                            <div class="" id="menu">
+                                <ul>
+                                    <li><a class="nav-link" href="/danhmuc/1">DANH MỤC</a>
+                                        <ul class="sub-menu ms-0" style="width: 180px; padding: 0px; text-align: left; background-color: #171615; border-radius: 0px 0px 10px 10px; box-shadow: -6px 6px 4px rgb(75, 70, 70)">
+                                            <li><a href="/danhmuc/1">Laptop</a></li>
+                                            <li><a href="/danhmuc/2">PC ĐỒNG BỘ & PC GAMING</a></li>
+                                            <li><a href="/danhmuc/3">TB NGHE NHÌN & GIẢI TRÍ</a></li>
+                                            <li><a href="/danhmuc/4">LINH KIỆN MÁY TÍNH</a></li>
+                                            <li><a href="/danhmuc/5">THIẾT BỊ LƯU TRỮ</a></li>
+                                            <li><a href="/danhmuc/6">THIẾT BỊ MẠNG</a></li>
+                                            <li><a href="/danhmuc/7">CAMERA QUAN SÁT</a></li>
+                                            <li><a href="/danhmuc/8">PHỤ KIỆN CÁC LOẠI</a></li>
+                                            <li><a href="/danhmuc/9">THIẾT BỊ VĂN PHÒNG</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../HTML/log.html"></a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mienphivanchuyen">MIỄN PHÍ VẬN CHUYỂN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/baohanhtannoi">BẢO HÀNH TẬN NƠI</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/lienhe">LIÊN HỆ</a></li>
+                        <li class="nav-item mt-2" style="display: inline-block">
+                            <!-- Ô tìm kiếm -->
+                            <div class="mb-3 group">
+                                <div class="row">
+                                    <div class="col-1 mt-2">
+                                        <i class="fa-brands fa-searchengin fa-bounce fa-xl" style="color: #63E6BE;"></i>
+                                    </div>
+                                    <div class="col">
+                                        <input type="text" id="searchByName" placeholder="Tìm kiếm sản phẩm theo tên">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="" onclick="hienthigiohang(event)"><i class="fa-solid fa-cart-shopping fa-beat-fade fa-xl" style="color: #63E6BE;"></i></a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+    
+
+    <div class="container-sm mt-5 p-5" style="font-family: Arial, Helvetica, sans-serif">
+        <div class="row">
+            <div class="col-sm">
+                <section>
+                    <img th:src="@{/images/guarantee.jpg}" style="width: 100%" alt="">
+                    
+                    <p>Nhằm đáp ứng tốt hơn nhu cầu của khách hàng và nâng cao chất lượng dịch vụ, Công ty Máy Tính TP.Hồ Chí Minh cung cấp cho khách hàng chương trình: “Bảo hành vàng đồng hành cùng doanh nghiệp”. Mục đích của chương trình là cung cấp thêm cho khách hàng doanh nghiệp về dịch vụ sau bán hàng nhằm đem lại nhiều lợi ích và sự yên tâm cho quý khách hàng khi sử dụng sản phẩm của Công ty Máy Tính TP.Hồ Chí Minh.</p>
+                    <p><span class="h5 mt-2">1. THỜI GIAN ÁP DỤNG:</span>  Từ ngày 25/12/2024</p>
+                    <p><span class="h5 mt-2">2. SẢN PHẨM ÁP DỤNG:</span> Máy tính nguyên chiếc (laptop, máy tính lắp ráp, máy đồng bộ)</p>
+                    <p><span class="h5 mt-2">3. ĐỐI TƯỢNG ÁP DỤNG:</span>  Khách hàng dùng cuối là các doanh nghiệp, tổ chức</p>
+                    <h5 class="mt-2">4. NỘI DUNG:</h5>
+                    <p class="mt-2">Khách hàng là các doanh nghiệp, tổ chức (không áp dụng cho khách hàng cá nhân) khi mua máy tính nguyên chiếc (bao gồm: laptop, máy tính lắp ráp, máy đồng bộ) tại Công Ty Máy Tính TP.Hồ Chí Minh được tặng 1 THẺ BẢO HÀNH VÀNG trị giá 500.000 đ (bảo hành tại nơi sử dụng) cho mỗi sản phẩm.</p>
+                    <p>Thẻ bảo hành Vàng (TBHV) là loại thẻ dịch vụ sửa chữa máy tính, linh kiện và các sản phẩm IT do Công ty Máy Tính TP.Hồ Chí Minh phát hành.</p>
+                    <p>Thẻ không quy đổi thành tiền và chỉ được cấp một lần cho mỗi sản phẩm. Công ty không cấp lại trong trường hợp làm mất, hỏng hoặc hết hạn thẻ.</p>
+                    <p>Mỗi Thẻ BHV có thời hạn sử dụng 12 tháng kể từ ngày cấp. Trong thời hạn đó, khách hàng được sử dụng tối đa 10 lần dịch vụ/Thẻ với tất cả các sản phẩm của khách hàng.</p>
+                    <p>Khách hàng có Thẻ BHV có quyền lựa chọn địa điểm Bảo hành: Tại Phòng Bảo hành Công ty, hoặc lựa chọn hình thức bảo hành tại nơi sử dụng trong vòng bán kính 20 Km tính từ địa điểm bán hàng của Công ty Máy Tính TP.Hồ Chí Minh.</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="row text-white">
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.facebook.com/login/"><i class="fa-brands fa-facebook-f"></i> <span class="">FACEBOOK</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://twitter.com/login"><i class="fa-brands fa-x-twitter"></i> &nbsp; <span>TWITTER</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://accounts.google.com/login"><i class="fa-brands fa-google-plus-g"></i> <span>GOOGLE&nbsp;+</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.instagram.com/accounts/login/"><i class="fa-brands fa-instagram"></i> <span>INSTAGRAM</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.pinterest.com/login/"><i class="fa-brands fa-pinterest"></i> <span>PINTEREST</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.tumblr.com/login"><i class="fa-brands fa-tumblr"></i> &nbsp;&nbsp; <span>TUMBLR</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://www.youtube.com/"><i class="fa-brands fa-youtube"></i> <span>YOU&nbsp;TUBE</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="mailto:sangc0020@gmail.com"><i class="fa-solid fa-envelope"></i> <span>EMAIL</span></a></div>
+                <div class="col"><a class="nav-link fs-6 danhmuc" href="https://accounts.snapchat.com/accounts/login"><i class="fa-brands fa-snapchat"></i> <span>SNAPCHAT</span></a></div>
+                <hr style="color: rgb(226, 215, 215);  margin-top: 30px">
+            </div>
+            <div class="row mt-3" >
+                <div class="col-3"></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/Trang_Chu.html">Home</a></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/log.html">About me</a></div>
+                <div class="col"><a style="color: rgb(188, 181, 181)" class="nav-link danhmuc" href="../HTML/contact.html">Contact</a></div>
+                <div class="col-3"></div>
+                <p style="font-size: 12px; margin-top: 30px; font-family: cursive; color: rgb(188, 181, 181)">@2024 – OS KITCHEN. All Right Reserved. Designed and Developed by Đỗ Kiều Oanh & Cao Hoài Sang.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>

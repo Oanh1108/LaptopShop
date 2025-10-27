@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head >
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý nhãn hiệu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel='stylesheet' href='http://cdnjs.cloudflare.com/ajax/libs/animate.css/3.2.3/animate.min.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+ #sidebar {
+    position: fixed;  /* Đặt sidebar cố định bên trái */
+    top: 0;
+    left: 0;
+    width: 250px;  /* Điều chỉnh chiều rộng */
+    height: 100%;  /* Full chiều cao màn hình */
+    background-color: #2a2e33;  /* Màu nền */
+    color: white;  /* Màu chữ */
+    padding-top: 20px;  /* Khoảng cách từ trên xuống */
+}
+
+.side-bar {
+    list-style-type: none;
+    margin-top: 20px;
+    margin-left: 15px;
+    padding: 1px;
+}
+
+.side-bar a {
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    display: block;
+}
+
+.side-bar a:hover {
+    background-color: #575757;
+}
+
+
+</style>
+<body>
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/admin/xinChao}">Laptop Shop - Trang Quản Trị</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/profile}">
+                            <span class="fa fa-user"></span> Xin chào: <span sec:authentication="name"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin-logout}">
+                            <span class="fa fa-sign-out"></span> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="row ">
+        <div class="col-md-2">
+            <div class="container-fluid">
+                <div class="col-md-3">
+            
+                  <div id="sidebar">
+                    <div class="container-fluid tmargin">
+                      <div class="input-group">
+                        <!-- Placeholder for search (currently commented) -->
+                      </div>
+                    </div>
+            
+                    <ul class="nav navbar-nav side-bar">
+                      <li class="side-bar">
+                        <a th:href="@{/admin/quanLySanPham}">
+                            <span class="fas fa-box">&nbsp;</span>Quản lý Sản phẩm</a>
+                    </li>
+
+                      <li class="side-bar">
+                        <a th:href="@{/admin/quanLyDanhMuc}">
+                          <span class="fas fa-tasks">&nbsp;</span>Quản lý Danh Mục</a>
+                      </li>
+                      
+                      <li class="side-bar">
+                        <a th:href="@{/admin/quanLyNhanHieu}">
+                          <span class="fas fa-flag">&nbsp;</span>Quản lý Nhãn hiệu</a>
+                      </li>
+            
+                      <li class="side-bar main-menu">
+                        <a th:href="@{/admin/quanLyTaiKhoan}">
+                          <span class="fas fa-users">&nbsp;</span>Quản lý Tài khoản</a>
+                      </li>
+                      
+
+                      <li class="side-bar main-menu">
+                        <a th:href="@{/admin/quanLyLienHe}">
+                          <span class="fas fa-envelope">&nbsp;</span>Quản lý Liên Hệ</a>
+                      </li>
+                      
+
+                      <li class="side-bar">
+                        <a th:href="@{/admin/thongKe}">
+                            <span class="fas fa-chart-line">&nbsp;</span>Thống kê</a>
+                    </li>
+                      
+                      <li class="side-bar">
+                        <a th:href="@{/admin/profile}">
+                          <span class="fas fa-user-circle">&nbsp;</span>Thông tin cá nhân</a>
+                      </li>
+            
+                    </ul>
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-10 mt-5">
+ <!-- Nội dung trang -->
+ <div class="container my-5">
+    <div class="row">
+        <div class="col-md-2">
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#changeModal">Thêm mới nhãn hiệu</button>
+        </div>
+        <div class="col-md-5" style="margin-left: 30%;">
+            <form action="/api/HangSanXuats/search" method="get" class="input-group w-auto">
+                <input type="text" class="form-control" name="name" placeholder="Tìm kiếm tên nhãn hiệu..." />
+                <button class="btn btn-outline-secondary" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>                        
+        </div>        
+    </div>
+     <table class="table mt-3" id="table">
+        <thead>
+            <tr class="table-primary">
+                <td>Mã</td>
+                <td>Tên nhãn hàng</td>
+                <td>Hành động</td>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Modal thêm và sửa nhãn hiệu -->
+<div class="modal" id="changeModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p class="fs-3 fw-semibold">Thông tin nhãn hàng</p>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mt-3">
+                        <label for="id" class="form-label">Mã</label>
+                        <input type="text" class="form-control" id="id" disabled>
+                    </div>
+                    <div class="mt-3">
+                        <label for="tenHangSanXuat" class="form-label">Tên nhãn hàng</label>
+                        <input type="text" class="form-control" id="tenHangSanXuat">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary" onclick="changeInfo()" data-bs-dismiss="modal">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+        </div>
+    </div>
+
+    <script>
+        let HangSanXuats = []; 
+        let loadedData = false;
+
+        $(document).ready(() => {
+            initTable();
+        });
+
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/HangSanXuats');
+                if (!response.ok) throw new Error("Lỗi HTTP!");
+                HangSanXuats = await response.json();
+                console.log(HangSanXuats);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function initTable() {
+            if (!loadedData) {
+                await fetchData();
+                loadedData = true;
+            }
+            $("#table tbody").empty();
+            HangSanXuats.forEach(HangSanXuat => {
+                $("#table tbody").append(`
+                    <tr>
+                        <td>${HangSanXuat.id}</td>
+                        <td>${HangSanXuat.tenHangSanXuat}</td>
+                        <td>
+                            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#changeModal" 
+                                onclick="displayInfo(${HangSanXuat.id})">Sửa</button>
+                            <button class="btn btn-danger" onclick="deleteHangSanXuat(${HangSanXuat.id})">Xóa</button>
+                        </td>
+                    </tr>
+                `);
+            });
+        }
+
+        function displayInfo(id) {
+            const selectedHangSanXuat = HangSanXuats.find(H => H.id == id);
+            if (selectedHangSanXuat) {
+                $("#id").val(selectedHangSanXuat.id);
+                $("#tenHangSanXuat").val(selectedHangSanXuat.tenHangSanXuat);
+            }
+        }
+
+        async function changeInfo() {
+            const id = $("#id").val();
+            const tenHangSanXuat = $("#tenHangSanXuat").val();
+            const user = { id, tenHangSanXuat };
+
+            if (id) {
+                const response = await fetch(`/api/HangSanXuats/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+                if (response.ok) {
+                    const updatedHangSanXuat = await response.json();
+                    const index = HangSanXuats.findIndex(H => H.id === updatedHangSanXuat.id);
+                    if (index !== -1) {
+                        HangSanXuats[index] = updatedHangSanXuat;
+                    }
+                }
+            } else {
+                const response = await fetch('/api/HangSanXuats', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+                if (response.ok) {
+                    const newHangSanXuat = await response.json();
+                    HangSanXuats.push(newHangSanXuat);
+                }
+            }
+            initTable();
+        }
+
+        async function deleteHangSanXuat(id) {
+            if (confirm("Bạn có muốn xóa nhãn hàng này không?")) {
+                const response = await fetch(`/api/HangSanXuats/${id}`, {
+                    method: 'DELETE',
+                });
+                if (response.ok) {
+                    HangSanXuats = HangSanXuats.filter(H => H.id !== id);
+                    initTable();
+                }
+            }
+        }
+
+        // Cập nhật hàm search trong JavaScript để nhận dữ liệu và làm mới bảng
+        async function searchHangSanXuat() {
+            const name = $("input[name='name']").val();  // Lấy giá trị từ ô tìm kiếm
+            try {
+                const response = await fetch(`/api/HangSanXuats/search?name=${name}`);
+                if (!response.ok) throw new Error("Lỗi HTTP!");
+                HangSanXuats = await response.json();  // Lấy dữ liệu tìm kiếm từ API
+                initTable();  // Làm mới bảng với dữ liệu tìm kiếm
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // Cập nhật sự kiện submit form để gọi hàm tìm kiếm
+        $("form").submit((event) => {
+            event.preventDefault();  // Ngăn chặn việc reload trang
+            searchHangSanXuat();  // Gọi hàm tìm kiếm
+        });
+
+    </script>
+</body>
+</html>
+
